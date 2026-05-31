@@ -1,72 +1,91 @@
 # Softball Recruiting Video — Template
 
-A reusable, **Claude-assisted** template for building a college softball **recruiting highlight
-video**. Drop in your clips, tell Claude about yourself and which clips are best, and iterate to a
-polished 1080p MP4. Built on [HyperFrames](https://www.npmjs.com/package/hyperframes) (an
-HTML/GSAP → MP4 renderer) — the same engine used for a full season banquet reel, retuned for
-recruiting.
+Build a college softball **recruiting highlight video** with the help of Claude. Drop in your
+clips, tell Claude about yourself, and iterate to a polished 1080p MP4 — **no video-editing
+software and no coding required.** Built on [HyperFrames](https://www.npmjs.com/package/hyperframes).
 
-> **Recruiting videos are their own thing.** Coaches watch the first 30–60 seconds, want to find
-> you fast, and care about skills + measurables — not flashy editing. This template is built around
-> those rules (info card first, skills best-first, clips labeled, royalty-free music). The details
-> live in [`CLAUDE.md`](CLAUDE.md).
+---
 
-## Quick start (for the player)
+## 🚀 Start here — just ask Claude
 
-1. **Get the repo** — click **"Use this template"** on GitHub (or clone it), then:
-   ```bash
-   cd softball-recruiting-video
-   npm install
-   ```
-2. **Add your clips** to `assets/`:
-   - `assets/clips/` — your video clips (hitting, fielding, throwing, pitching, speed)
-   - `assets/photos/` — optional action photos
-   - `assets/music/` — optional **royalty-free** track (these videos get uploaded publicly)
-   Name clips by skill so they're easy to find, e.g. `Hitting_LiveAB_01.mp4`,
-   `Fielding_INF_DP.mp4`, `Pitching_Fastball_62.mp4`.
-3. **Open Claude Code** in this folder and tell it about yourself:
-   > "I'm a 2027 SS/2B, R/R, 5'7", 4.0 GPA. Exit velo 68, INF velo 62, 60 in 7.9. Here are my
-   > clips — feature the hitting first."
-   Claude reads `CLAUDE.md`, updates your info card, and assembles `data/timeline.json`.
-4. **Preview + iterate:**
-   ```bash
-   npm run render:review   # draft render with a clip-by-clip overlay -> out/review.mp4
-   ```
-   Watch it, tell Claude what to change ("clip 5 is too long," "swap the order"), repeat.
-5. **Render the final:**
-   ```bash
-   npm run render:final    # 1080p/30 -> out/recruiting-video.mp4
-   ```
+You don't need to know any code. The whole thing is a conversation:
 
-The template ships with a **working demo** (placeholder clips + `JANE DOE` info) so you can run
-`npm install && npm run render:review` immediately and see the structure before adding your own.
+1. **Install the basics** (one time): [Claude Code](https://claude.com/claude-code),
+   [Node.js 22+](https://nodejs.org), and [git](https://git-scm.com). *(If anything's missing,
+   Claude will tell you how to get it.)*
+2. **Make an empty folder, open it in your terminal, and run `claude`** to start Claude Code.
+3. **Copy–paste this message to Claude:**
+
+   > I want to make a college softball recruiting video using this template:
+   > **https://github.com/Lfayard/softball-recruiting-video-template**
+   >
+   > Please clone it into this folder, install it (`npm install`), read its `CLAUDE.md`, and then
+   > walk me through adding my clips and building my video.
+
+4. **Answer Claude's questions** — your grad year, position(s), bats/throws, height, GPA,
+   measurables (exit velo, INF/OF velo, 60-yard time, pitching velo…), and which clips are your
+   best.
+5. **Drop your clips into the `assets/clips/` folder** when Claude asks. Name them by skill so
+   they're easy to spot, e.g. `Hitting_LiveAB_01.mp4`, `Fielding_INF_DP.mp4`,
+   `Pitching_Fastball_62.mp4`.
+6. **Watch the draft and tell Claude what to change** — "make clip 3 shorter," "put fielding
+   first," "fix my exit velo number." Repeat until it's right, then Claude renders the final MP4.
+
+That's it. Claude follows the built-in playbook in [`CLAUDE.md`](CLAUDE.md), which knows how a
+recruiting video should be made: **short, skills-first, with you clearly identified, an info card
+up front and a contact card at the end, and royalty-free music.**
+
+> 💡 Tip: after Claude clones the template, you can close Claude Code and re-open it **inside the
+> new folder** so it automatically loads the instructions — or just keep going; Claude will read
+> them either way.
+
+---
+
+## What you'll end up with
+
+`Player-info card` (name, grad year, positions, measurables, contact) → your **best skills,
+grouped** (Hitting → Fielding → Throwing / Pitching → Speed), each clip labeled with the skill +
+a measurable → `Contact card`. About **3–4 minutes**, built to how college coaches actually watch
+(they pause the info card and watch the first 30–60 seconds, so your best clips go first).
+
+The template ships with a tiny placeholder demo, so right after setup you can run
+`npm run render:review` and watch the structure before adding your own clips.
+
+## The two commands you'll use
+
+```bash
+npm run render:review   # quick draft to review (adds a label on each clip) -> out/review.mp4
+npm run render:final    # the final 1080p video                            -> out/recruiting-video.mp4
+```
+
+Claude runs these for you — you mostly just watch and give feedback.
+
+## Want your own GitHub copy?
+
+You **don't need a GitHub account** to make the video — letting Claude clone it (above) is enough.
+If you'd like your own copy on GitHub to save your work: click **"Use this template"** at the top
+of [the repo](https://github.com/Lfayard/softball-recruiting-video-template), then point Claude at
+*your* new repo's URL instead.
 
 ## What's in the box
 
 ```
-data/timeline.json     ← the edit list (your video, top to bottom). The source of truth.
-scripts/               ← the engine (build + HyperFrames libs). You rarely touch these.
-assets/clips|photos|music|logo/   ← your media goes here
-CLAUDE.md              ← how Claude should help you (the recruiting rules + the schema)
+data/timeline.json          ← your video, top to bottom (Claude edits this for you)
+assets/clips|photos|music/  ← your media goes here
+CLAUDE.md                   ← the instructions Claude follows
+scripts/                    ← the engine (you don't touch this)
 ```
 
-## The structure it builds
+## A few important notes
 
-`Player-info card` → `HITTING` (section card + your best hitting clips) → `FIELDING` → `THROWING /
-PITCHING` → `SPEED` → `Contact card`. Each clip gets a lower-third skill label (e.g. "HITTING ·
-Exit Velo 68 mph"). You and Claude decide the order and what to feature.
+- **Royalty-free music only, or none.** These videos get uploaded publicly (YouTube,
+  SportsRecruits, etc.); commercial songs get muted or taken down. Honestly, the clip audio (the
+  crack of the bat) carries it great on its own.
+- **Keep it short and lead with your best.** Fewer, stronger clips beat more clips.
+- Want a **circle/arrow that points you out** in each clip, slow-mo on a swing, or a velo overlay?
+  Just ask Claude — `CLAUDE.md` explains how it can add them.
 
-## Setting this up as a GitHub template (one time, for whoever owns the repo)
+## For the repo owner (one-time setup)
 
-1. Push this folder to a new GitHub repo.
-2. In the repo: **Settings → General → ✓ Template repository**.
-3. Now anyone (your daughter, a teammate) can click **"Use this template"** to spin up their own
-   clean copy, drop in their clips, and build their own video.
-
-## Notes
-
-- **Royalty-free music only.** Commercial songs get muted/removed on upload. Omit music entirely
-  and the clip audio carries the video — that's perfectly normal for recruiting.
-- Keep it **short** (3–4 min) and lead with your **best** clips.
-- Want a circle/arrow that points you out in each clip, slow-mo on a swing, or a velo overlay?
-  Ask Claude — `CLAUDE.md` explains how it can add them.
+Push this folder to a GitHub repo, then **Settings → General → ✓ Template repository** so anyone
+can use it. Licensed MIT — free to use, copy, and adapt.
