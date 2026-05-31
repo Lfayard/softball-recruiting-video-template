@@ -1,0 +1,19 @@
+{
+  "name": "softball-recruiting-video",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "node scripts/build-composition.mjs",
+    "build:review": "SHOW_DEBUG_OVERLAY=1 node scripts/build-composition.mjs",
+    "preview": "hyperframes preview",
+    "render:draft": "node scripts/build-composition.mjs && hyperframes render --quality draft --output out/draft.mp4",
+    "render:review": "SHOW_DEBUG_OVERLAY=1 node scripts/build-composition.mjs && hyperframes render --quality draft --output out/review.mp4",
+    "render:final": "node scripts/build-composition.mjs && hyperframes render --quality high --fps 30 --output out/recruiting-video.mp4",
+    "review:sheet": "node scripts/make-review-sheet.mjs"
+  },
+  "dependencies": {
+    "hyperframes": "latest"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "target_seconds": 39,
+  "intro_seconds": 0,
+  "outro_seconds": 0,
+
+  "player": {
+    "name": "JANE DOE",
+    "kicker": "SOFTBALL RECRUITING",
+    "gradYear": 2027,
+    "positions": "SS / 2B",
+    "batsThrows": "R / R",
+    "height": "5'7\"",
+    "gpa": "4.0",
+    "club": "ELITE FASTPITCH 18U",
+    "hs": "YOUR HIGH SCHOOL",
+    "email": "jane.doe@email.com",
+    "phone": "(555) 123-4567",
+    "coach": "Coach Name (555) 987-6543",
+    "measurables": [
+      { "label": "EXIT VELO", "value": "68 mph" },
+      { "label": "INF VELO", "value": "62 mph" },
+      { "label": "60-YD DASH", "value": "7.9 s" }
+    ]
+  },
+
+  "_comment": "Replace the SAMPLE_* clips with your own (assets/clips/), update player above, then adjust target_seconds. Add a royalty-free track by adding e.g. \"music\": { \"url\": \"assets/music/track.mp3\", \"baselineVolume\": 0.4, \"fadeOutSeconds\": 3 }. See CLAUDE.md.",
+
+  "clips": [
+    { "type": "card",  "id": "intro-info",    "card": "player-info",   "dur": 5 },
+
+    { "type": "card",  "id": "sec-hitting",   "card": "skill-section",  "dur": 2.5, "kicker": "SKILLS", "title": "HITTING", "subtitle": "Live at-bats · cage work" },
+    { "type": "video", "id": "hit-1",  "url": "assets/clips/SAMPLE_Hitting_LiveAB.mp4", "mediaStart": 0, "dur": 6, "label": "HITTING", "sublabel": "Live AB · Exit Velo 68 mph" },
+    { "type": "video", "id": "hit-2",  "url": "assets/clips/SAMPLE_Hitting_Cage.mp4",   "mediaStart": 0, "dur": 6, "label": "HITTING", "sublabel": "Side view · mechanics" },
+
+    { "type": "card",  "id": "sec-fielding",  "card": "skill-section",  "dur": 2.5, "kicker": "SKILLS", "title": "FIELDING", "subtitle": "Infield · footwork & arm" },
+    { "type": "video", "id": "field-1", "url": "assets/clips/SAMPLE_Fielding_INF.mp4", "mediaStart": 0, "dur": 6, "label": "FIELDING", "sublabel": "Backhand · throw to 1B" },
+    { "type": "video", "id": "field-2", "url": "assets/clips/SAMPLE_Fielding_DP.mp4",  "mediaStart": 0, "dur": 6, "label": "FIELDING", "sublabel": "Double-play turn" },
+
+    { "type": "card",  "id": "outro-contact", "card": "contact",        "dur": 5, "title": "JANE DOE" }
+  ]
+}
